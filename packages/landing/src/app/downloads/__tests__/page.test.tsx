@@ -1,0 +1,45 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import DownloadsPage from '../page';
+
+describe('DownloadsPage', () => {
+  it('renders two sections: Browsers Extensions and Mobile', () => {
+    render(<DownloadsPage />);
+    expect(screen.getByRole('heading', { name: /^downloads$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /browsers extensions/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^mobile$/i })).toBeInTheDocument();
+  });
+
+  it('renders download cards for Chromium, Firefox, Android, and iOS', () => {
+    render(<DownloadsPage />);
+    expect(screen.getByText('Chromium')).toBeInTheDocument();
+    expect(screen.getByText('Firefox')).toBeInTheDocument();
+    expect(screen.getByText('Android')).toBeInTheDocument();
+    expect(screen.getByText('iOS')).toBeInTheDocument();
+    expect(screen.getByText(/install from source/i)).toBeInTheDocument();
+  });
+
+  it('links artifacts to GitHub releases', () => {
+    render(<DownloadsPage />);
+    const crx = screen.getByRole('link', { name: /chrome \(\.crx\)/i });
+    expect(crx).toHaveAttribute(
+      'href',
+      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v3.crx',
+    );
+    const xpi = screen.getByRole('link', { name: /firefox \(\.xpi\)/i });
+    expect(xpi).toHaveAttribute(
+      'href',
+      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v3.xpi',
+    );
+    const apk = screen.getByRole('link', { name: /android \(\.apk\)/i });
+    expect(apk).toHaveAttribute(
+      'href',
+      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/nyt-games-android.apk',
+    );
+    const ios = screen.getByRole('link', { name: /ios \(\.zip\)/i });
+    expect(ios).toHaveAttribute(
+      'href',
+      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/nyt-games-ios.zip',
+    );
+  });
+});

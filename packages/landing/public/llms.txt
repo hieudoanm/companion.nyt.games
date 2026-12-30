@@ -1,0 +1,24 @@
+# NYT Games Companion
+
+> A browser extension that enhances the New York Times daily puzzles — Wordle,
+> Connections, Strands, Spelling Bee and the Mini — with local stats and streak
+> tracking. Entirely client-side: no account, no server, nothing leaves the
+> device. Not affiliated with or endorsed by The New York Times.
+
+## Pages
+
+- [Home](/): Project overview and feature highlights.
+- [Downloads](/downloads): Browser extension artifacts (zip/xpi/crx) for
+  Chromium and Firefox, attached to GitHub Releases.
+- [Docs](/docs): Usage and development documentation.
+
+## Extension
+
+- Source: `packages/extensions/browsers/typescript` — Manifest V2 + V3 content script.
+- Runs only on the NYT Games pages (`www.nytimes.com/games/...` and the crossword paths).
+- Presentational enhancements plus a floating stats widget; no network requests.
+
+## Data
+
+- `packages/data` — word lists (`words.json`, ~325k entries; distilled
+  five-letter list for Wordle-style validation).

@@ -1,0 +1,38 @@
+{
+  "name": "@companion.nyt.games/browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "nyt-companion": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "pnpm run typecheck && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "format": "prettier --cache --write .",
+    "format:check": "prettier --cache --check .",
+    "package": "make package",
+    "clean": "rimraf .build dist coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "rimraf": "6.1.7",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2",
+    "web-ext": "10.10.0"
+  }
+}

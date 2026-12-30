@@ -1,0 +1,45 @@
+{
+  "id": "/",
+  "name": "NYT Games Companion — browser extension",
+  "short_name": "NYT Games",
+  "description": "A browser extension that enhances the NYT Games daily puzzles with local stats and streak tracking.",
+  "lang": "en-US",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A0A0A",
+  "categories": ["games", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "420x420",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "420x420",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Downloads",
+      "short_name": "Download",
+      "description": "Download the NYT Games Companion extension.",
+      "url": "/downloads/"
+    }
+  ]
+}

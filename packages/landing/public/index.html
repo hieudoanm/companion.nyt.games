@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NYT Games Companion</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <img class="brand-logo" src="/logo.svg" alt="" width="72" height="72" />
+        <p class="eyebrow">companion.nyt.games</p>
+        <h1>NYT Games Companion</h1>
+        <p class="subtitle">
+          Daily Wordle, Strands, and Connections answers with WordsAPI definitions.
+        </p>
+      </div>
+      <form id="date-form" class="date-form">
+        <label for="date">Puzzle date</label>
+        <div>
+          <input id="date" type="date" />
+          <button type="submit">Load</button>
+        </div>
+      </form>
+    </header>
+
+    <main>
+      <div id="status" class="status">Loading today’s puzzles…</div>
+      <section id="games" class="grid" aria-live="polite"></section>
+
+      <section class="panel words-panel">
+        <div>
+          <p class="eyebrow">WordsAPI</p>
+          <h2>Word list</h2>
+          <p>
+            Download the full WordsAPI word list and store it locally as
+            <code>packages/data/src/words.json</code>.
+          </p>
+          <p id="words-status" class="muted">Checking local word list…</p>
+        </div>
+        <div class="actions">
+          <button id="download-words" type="button">Download / store words</button>
+          <button id="refresh-words" type="button" class="secondary">Refresh</button>
+        </div>
+      </section>
+
+      <section class="panel define-panel">
+        <div>
+          <p class="eyebrow">Dictionary</p>
+          <h2>Look up a definition</h2>
+          <form id="define-form">
+            <input id="define-input" type="search" placeholder="galois theory" autocomplete="off" />
+            <button type="submit">Define</button>
+          </form>
+        </div>
+        <pre id="definition-result" class="definition-result">No lookup yet.</pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        This project uses undocumented NYT endpoints and the signed WordsAPI endpoint supplied for
+        this project.
+      </p>
+    </footer>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

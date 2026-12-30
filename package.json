@@ -1,0 +1,23 @@
+{
+  "name": "companion.nyt.games",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build": "pnpm run build:browser && pnpm --filter @companion.nyt.games/landing build",
+    "cli": "pnpm run build:browser && node packages/extensions/browsers/typescript/dist/cli.js",
+    "words": "pnpm run cli -- download-words",
+    "start": "pnpm run build:browser && node packages/landing/server.mjs",
+    "typecheck": "pnpm --filter @companion.nyt.games/browser typecheck && pnpm --filter @companion.nyt.games/data typecheck && pnpm --filter @companion.nyt.games/landing typecheck",
+    "test": "pnpm --filter @companion.nyt.games/browser test && pnpm --filter @companion.nyt.games/landing test",
+    "lint": "pnpm --filter @companion.nyt.games/browser lint && pnpm --filter @companion.nyt.games/landing lint",
+    "validate:data": "pnpm --filter @companion.nyt.games/data validate",
+    "export:wordle": "pnpm --filter @companion.nyt.games/data export:wordle",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run validate:data",
+    "build:browser": "pnpm --filter @companion.nyt.games/browser build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

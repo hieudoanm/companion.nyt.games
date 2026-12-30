@@ -1,0 +1,67 @@
+# NYT Games landing site
+
+Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
+
+## Structure
+
+- This is a Next.js 16 App Router site exported as static files. Keep every
+  route compatible with static export: no middleware or request-dependent
+  rendering; route handlers must be statically exportable.
+- The mobile app for Android/iOS lives in `packages/apps/cross/tauri`
+  (`@companion.nyt.games/tauri`). It is a self-contained NYT Games companion
+  and does not consume this package's `out/`.
+- Route modules belong in `src/app/`; reusable sections in `src/components/`;
+  data transforms and site constants in `src/lib/`. Keep fetching and parsing
+  out of React components where practical.
+- `src/lib/site.ts` holds the site name, repository URL, and deployment URL.
+  Keep `NEXT_PUBLIC_SITE_URL` support intact and avoid hard-coded production
+  origins in components or metadata.
+- `src/lib/downloads.ts` maps release artifact names to GitHub Releases URLs.
+  Extension artifact names must stay in sync with the Makefile in
+  `packages/extensions/browsers/typescript` (`extension-browser-nyt-games-v2|v3.*`);
+  mobile artifacts (`nyt-games-android.apk`, `nyt-games-ios.zip`) are produced
+  by the `mobile-tauri` CI job from `packages/apps/cross/tauri`.
+- Prefer Server Components. Add `'use client'` only where needed (Navbar,
+  MobileDrawer, DownloadMenu); isolate client interactivity in the
+  smallest component possible.
+- Keep production source files at or below 200 lines where practical. Split
+  sections, data transforms, or shared controls instead of page-sized
+  components.
+
+## Conventions
+
+- `public/` holds deployment-ready assets (favicon, manifest, sitemap,
+  robots, llms.txt, humans.txt). Keep them consistent when changing branding
+  or routes. Do not reference `src/assets/` in route metadata.
+- Use `next/image` and `next/link`, meaningful alt text, keyboard-operable
+  navigation, semantic headings, and visible focus states. Preserve the mobile
+  drawer's accessible labels and Escape handling.
+- Treat API responses and route params as untrusted input: validate/narrow
+  external values and use `unknown`, never `any`.
+- Maintain the dark design system in `globals.css` (monochrome NYT palette). Respect reduced-motion behaviour for new motion.
+
+## Validation
+
+Run scoped checks from the repository root:
+
+```bash
+pnpm --filter @companion.nyt.games/landing typecheck
+pnpm --filter @companion.nyt.games/landing lint
+pnpm --filter @companion.nyt.games/landing test
+pnpm --filter @companion.nyt.games/landing build
+```
+
+Keep test coverage at or above 80% for new and changed code. Set
+`NEXT_PUBLIC_SITE_URL` when validating production metadata or Open Graph URLs.
+Inspect the static `out/` result after routing or asset changes. Do not commit
+`.next/`, `out/`, coverage output, or TypeScript build-info files.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
