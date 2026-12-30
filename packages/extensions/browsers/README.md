@@ -64,7 +64,7 @@ typescript/             WebExtension package (source, manifests, tests, esbuild)
   src/lib/              NYT puzzle API fetchers + escaped rendering
   src/features/         theme state and floating Shadow DOM widget
   public/manifest/      synchronized MV2 + MV3 manifests
-  scripts/make-crx.py   self-signed CRX3 packager
+  scripts/make-crx.mjs   self-signed CRX3 packager
   dist/v2 dist/v3       assembled extensions (generated, gitignored)
 swift/                  SwiftUI host app + Safari web-extension wrapper
   Resources/            generated copy of typescript/dist/v3 — do not edit
