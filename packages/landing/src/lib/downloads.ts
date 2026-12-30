@@ -34,14 +34,15 @@ export const browserExtensionDownloads: DownloadItem[] = [
   },
   {
     platform: 'Firefox',
-    description: 'Mozilla Firefox (Gecko) — MV3 recommended via .xpi, MV2 zip for legacy versions.',
+    description:
+      'Mozilla Firefox (Gecko) — Manifest V2 .xpi for Firefox, with the same build also available as a zip.',
     links: [
       {
         label: 'Firefox (.xpi)',
-        href: releaseDownloadUrl('extension-browser-nyt-games-v3.xpi'),
+        href: releaseDownloadUrl('extension-browser-nyt-games-v2.xpi'),
       },
       {
-        label: 'MV2 (.zip)',
+        label: 'Zip (.zip)',
         href: releaseDownloadUrl('extension-browser-nyt-games-v2.zip'),
       },
     ],

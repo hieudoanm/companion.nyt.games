@@ -16,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.nyt.games/maste
 ```
 
 The script detects your browser and installs the right build — Chromium MV3
-(`.zip`/`.crx`), Firefox MV3 (`.xpi`), or legacy MV2.
+(`.zip`/`.crx`) or Firefox/legacy MV2 (`.xpi`/`.zip`).
 
 ## See the beautified login page
 

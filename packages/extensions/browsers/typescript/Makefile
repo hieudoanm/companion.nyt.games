@@ -10,7 +10,7 @@ ARTIFACT_NAME = extension-browser-nyt-games
 build: typecheck
 	node scripts/build.mjs
 
-# Package both variants as .zip and .xpi, plus the MV3 .crx, into ../download/.
+# Package both variants as .zip, the Firefox MV2 build as .xpi, and the MV3 build as .crx.
 package: build zip xpi crx
 
 zip:
@@ -21,8 +21,8 @@ zip:
 
 xpi:
 	mkdir -p $(ARTIFACTS)
+	rm -f $(ARTIFACTS)/$(ARTIFACT_NAME)-v2.xpi $(ARTIFACTS)/$(ARTIFACT_NAME)-v3.xpi
 	pnpm exec web-ext build --source-dir $(V2) --artifacts-dir $(ARTIFACTS) --filename $(ARTIFACT_NAME)-v2.xpi --overwrite-dest
-	pnpm exec web-ext build --source-dir $(V3) --artifacts-dir $(ARTIFACTS) --filename $(ARTIFACT_NAME)-v3.xpi --overwrite-dest
 
 crx:
 	mkdir -p $(ARTIFACTS)

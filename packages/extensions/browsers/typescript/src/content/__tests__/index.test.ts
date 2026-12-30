@@ -12,11 +12,16 @@ describe('mountCompanionPanel', () => {
     const host = mountCompanionPanel('wordle');
     expect(host.parentElement).toBe(document.documentElement);
     expect(host.style.position).toBe('fixed');
+    expect(host.style.top).toBe('20px');
+    expect(host.style.right).toBe('20px');
 
     const shadow = host.shadowRoot!;
     const launcher = shadow.querySelector<HTMLButtonElement>('.launcher');
     const panel = shadow.querySelector<HTMLElement>('.panel');
     expect(launcher?.querySelector('img')?.getAttribute('src')).toContain('icons/icon-128.png');
+    const css = shadow.querySelector('style')?.textContent ?? '';
+    expect(css).toMatch(/\.launcher\s*\{[^}]*background:\s*#fff/);
+    expect(css).toMatch(/\.panel\s*\{[^}]*background:\s*#fff/);
     expect(panel?.hidden).toBe(true);
     expect(panel?.textContent).toContain('Wordle Companion');
   });

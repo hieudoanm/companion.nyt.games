@@ -25,8 +25,8 @@ use. See `browsers/AGENTS.md` for details.
 - `browsers/swift/` — Swift/Xcode Safari wrapper consuming only the generated
   MV3 artifact
 - `browsers/download/` — packaged
-  `extension-browser-nyt-games-v{2,3}.{zip,xpi}` plus self-signed `.crx` and
-  Safari zip
+  `extension-browser-nyt-games-v2.{zip,xpi}`, `extension-browser-nyt-games-v3.zip`,
+  self-signed `.crx`, and Safari zip
 
 ## Commands
 
@@ -48,7 +48,8 @@ through `pnpm --filter @companion.nyt.games/browser`.
 - Manifests in `typescript/public/manifest/v2|v3/` must stay in sync (matches,
   name, version, `browser_specific_settings.gecko.id`).
 - Artifact names are fixed — the landing `/downloads` page links to them on
-  GitHub Releases; do not rename.
+  GitHub Releases; do not rename. `.xpi` packaging is Firefox-specific and is
+  produced only from the MV2 build.
 - Puzzle data comes only from the NYT `svc` endpoints of the game being
   viewed — no third-party services, no remote code.
 - Rendered puzzle content must be HTML-escaped (`render.ts` owns this); the

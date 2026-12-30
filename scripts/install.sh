@@ -17,7 +17,7 @@ Usage: install.sh [--chrome|--firefox|--legacy|--all] [DEST]
   --chrome     Download and unpack the MV3 extension
                (extension-browser-nyt-games-v3.zip) for
                Chrome/Edge/Chromium (default)
-  --firefox    Download the MV3 extension (.xpi) for Firefox ≥ 109
+  --firefox    Download the MV2 extension (.xpi) for Firefox
   --legacy     Download the MV2 extension (.zip) for older browsers
                without Manifest V3 support
   --all        Install both --chrome and --firefox
@@ -74,19 +74,19 @@ Next steps (Chrome/Edge/Chromium):
 EOF
 }
 
-# --- Firefox (MV3 .xpi) -----------------------------------------------------
+# --- Firefox (MV2 .xpi) -----------------------------------------------------
 install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  download "$BASE_URL/extension-browser-nyt-games-v3.xpi" \
-    "$dir/extension-browser-nyt-games-v3.xpi"
+  download "$BASE_URL/extension-browser-nyt-games-v2.xpi" \
+    "$dir/extension-browser-nyt-games-v2.xpi"
   cat <<EOF
 
-Next steps (Firefox ≥ 109):
+Next steps (Firefox):
   1. Open about:debugging#/runtime/this-firefox
   2. Click "Load Temporary Add-on…" and pick:
-       $dir/extension-browser-nyt-games-v3.xpi
+       $dir/extension-browser-nyt-games-v2.xpi
   For a permanent install, the .xpi must be signed — self-hosted unsigned
   extensions are not accepted by release Firefox.
 EOF

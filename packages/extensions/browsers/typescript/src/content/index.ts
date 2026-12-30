@@ -37,26 +37,33 @@ const PANEL_CSS = `
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 0;
+    border: 1px solid #dadce0;
     border-radius: 12px;
-    background: transparent;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,.18);
     cursor: pointer;
+  }
+  .launcher:hover {
+    background: #f8f9fa;
+  }
+  .launcher:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
   }
   .launcher img {
     display: block;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.3);
+    width: 100%;
+    height: 100%;
+    border-radius: 11px;
   }
   .panel {
-    width: min(390px, calc(100vw - 32px));
-    max-height: min(680px, calc(100vh - 32px));
+    width: min(390px, calc(100vw - 40px));
+    max-height: min(680px, calc(100vh - 40px));
     overflow: auto;
-    border: 1px solid #dbe2ea;
+    border: 1px solid #dadce0;
     border-radius: 18px;
-    background: rgba(255,255,255,.98);
-    color: #17202a;
+    background: #fff;
+    color: #202124;
     box-shadow: 0 18px 50px rgba(0,0,0,.28);
     font: 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
@@ -69,9 +76,8 @@ const PANEL_CSS = `
     align-items: center;
     gap: 8px;
     padding: 12px 14px;
-    border-bottom: 1px solid #e6ebf1;
-    background: rgba(255,255,255,.96);
-    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e8eaed;
+    background: #fff;
   }
   .header strong { flex: 1; font-size: 14px; }
   .header button {
@@ -123,12 +129,14 @@ export function mountCompanionPanel(game: GameName): HTMLElement {
   document.getElementById(HOST_ID)?.remove();
   const host = document.createElement('div');
   host.id = HOST_ID;
-  host.style.cssText = 'all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483647;display:block';
+  host.style.cssText = 'all:initial;position:fixed;top:20px;right:20px;z-index:2147483647;display:block';
   const shadow = host.attachShadow({ mode: 'open' });
   const iconUrl = typeof chrome === 'undefined' ? 'icons/icon-128.png' : chrome.runtime.getURL('icons/icon-128.png');
+  const style = document.createElement('style');
+  style.textContent = PANEL_CSS;
   shadow.replaceChildren(
+    style,
     ...nodesFromHtml(`
-      <style>${PANEL_CSS}</style>
       <button class="launcher" type="button" aria-label="Open NYT Games Companion"><img src="${iconUrl}" alt="" /></button>
       <section class="panel" hidden aria-label="${escapeHtml(gameTitle(game))}">
         <header class="header">

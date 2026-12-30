@@ -29,7 +29,7 @@ describe('DownloadsPage', () => {
     const xpi = screen.getByRole('link', { name: /firefox \(\.xpi\)/i });
     expect(xpi).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v3.xpi',
+      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v2.xpi',
     );
     const apk = screen.getByRole('link', { name: /android \(\.apk\)/i });
     expect(apk).toHaveAttribute(

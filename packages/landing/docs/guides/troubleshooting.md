@@ -14,7 +14,7 @@ order: 12
 - **Extension disabled** — check `chrome://extensions` /
   `about:addons` that it's enabled.
 - **Browser mismatch** — load the build for your browser
-  (`typescript/dist/v3` for MV3, `typescript/dist/v2` for legacy).
+  (`typescript/dist/v3` for Chromium, `typescript/dist/v2` for Firefox/legacy).
 
 ## Styles look broken or half-applied
 
@@ -38,7 +38,9 @@ The Posts feed in the mobile app fetches client-side from the public HN Firebase
 ## Firefox temporary add-on disappeared
 
 `about:debugging` temporary add-ons are removed on browser restart — that's
-browser policy, not a bug. Install the `.xpi` for a permanent MV3 add-on.
+browser policy, not a bug. Permanent installation of a local unsigned `.xpi`
+is not available in release Firefox; use a Mozilla-signed package when one is
+available, or reload the temporary add-on after restarting.
 
 ## Mobile app won't install
 
@@ -51,6 +53,5 @@ browser policy, not a bug. Install the `.xpi` for a permanent MV3 add-on.
 ## Still stuck?
 
 Open `chrome://extensions` → the extension → **service worker** / page
-console on www.nytimes.com/games for script errors. The extension has no
-background worker — everything runs in the content script on the matched
-pages.
+console on www.nytimes.com/games for script errors. In Firefox, inspect the
+MV2 background page from `about:debugging`.

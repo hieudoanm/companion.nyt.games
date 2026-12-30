@@ -41,7 +41,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Manifest V2 + V3',
-    body: 'Ships both builds from the same source: MV3 for modern Chrome, Edge, and Firefox, MV2 for legacy browsers.',
+    body: 'Ships both builds from the same source: MV3 for modern Chrome and Edge, MV2 for Firefox and legacy browsers.',
     icon: PiShieldCheck,
   },
 ];

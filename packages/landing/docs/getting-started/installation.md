@@ -6,7 +6,7 @@ order: 2
 # Installation
 
 The extension ships two manifest builds from the same source: **MV3** for
-modern browsers and **MV2** for legacy Firefox.
+Chromium browsers and **MV2** for Firefox and legacy browsers.
 
 ## Install script (recommended)
 
@@ -26,12 +26,15 @@ destination directory. The script downloads the matching artifact from the
 
 ## Firefox
 
-- **`.xpi`** — open the file; Firefox installs it directly (recommended,
-  MV3, requires Firefox ≥ 109).
-- **`.zip` (MV2)** — `about:debugging` → **This Firefox** → **Load Temporary
-  Add-on** → pick `manifest.json` inside the unzipped folder.
+- **`.xpi` (MV2)** — `about:debugging` → **This Firefox** → **Load Temporary
+  Add-on** → pick the `.xpi` file. This is the recommended local-development path.
+- **`.zip` (MV2)** — the same Firefox build, unzipped; select `manifest.json`
+  inside the folder when loading a temporary add-on.
 
-For permanent MV2 installation see
+Unsigned local `.xpi` files cannot be permanently installed in release Firefox.
+A permanent install requires a Mozilla-signed package.
+
+Manual installation details are in
 [how to install manually](../guides/how-to-install-manually.md).
 
 ## Mobile apps

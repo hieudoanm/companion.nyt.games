@@ -38,8 +38,8 @@ when you're truly stuck.
 - `swift/` — SwiftUI host app, Safari web-extension handler and Xcode project
 - `swift/Resources/` — generated copy of `typescript/dist/v3`; do not edit it
 - `download/` — final shared artifacts:
-  `extension-browser-nyt-games-v{2,3}.{zip,xpi}` plus the self-signed MV3 `.crx`
-  and Safari zip
+  `extension-browser-nyt-games-v2.{zip,xpi}`, `extension-browser-nyt-games-v3.zip`,
+  the self-signed MV3 `.crx`, and Safari zip
 
 Dependency direction is artifact-based:
 `typescript/src → typescript/dist/v3 → swift/Resources → Safari .appex/.app`.
@@ -50,7 +50,7 @@ Run from `packages/extensions/browsers`:
 
 ```bash
 make build          # esbuild + assemble typescript/dist/v2 + typescript/dist/v3
-make package        # + download/extension-browser-nyt-games-v{2,3}.* artifacts
+make package        # + download/extension-browser-nyt-games-v2|v3.* artifacts
 make safari         # refresh TypeScript build, copy to swift/Resources, xcodebuild
 make typecheck      # tsc --noEmit (strict)
 make test-coverage  # vitest, 80% coverage thresholds
@@ -74,6 +74,7 @@ The same commands are available from the repository root through
   name, version, `browser_specific_settings.gecko.id`).
 - Artifact names are fixed (`extension-browser-nyt-games-v2|v3.*`) — the
   landing `/downloads` page links to them on GitHub Releases; do not rename.
+  `.xpi` packaging is Firefox-specific and is produced only from the MV2 build.
 - Network access is limited to the NYT `svc` endpoints of the game being
   viewed plus the dictionary/word-list sources — no analytics, no third-party
   trackers, no remote code.

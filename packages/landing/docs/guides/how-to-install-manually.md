@@ -16,7 +16,7 @@ Download the artifact for your browser from the
 page or the
 [latest release](https://github.com/hieudoanm/companion.nyt.games/releases/latest).
 Extension artifacts are named
-`extension-browser-nyt-games-v{2,3}.{zip,xpi}` and `extension-browser-nyt-games-v3.crx`.
+`extension-browser-nyt-games-v2.{zip,xpi}`, `extension-browser-nyt-games-v3.zip`, and `extension-browser-nyt-games-v3.crx`.
 
 ### Chromium — `.crx`
 
@@ -31,21 +31,24 @@ Extension artifacts are named
 2. `chrome://extensions` → Developer mode → **Load unpacked** → select the
    folder containing `manifest.json`.
 
-### Firefox — `.xpi` (MV3, recommended)
+### Firefox — `.xpi` (MV2, recommended)
 
-1. Open the `.xpi` file — Firefox offers to install it.
-2. Confirm on the permissions prompt. Requires Firefox ≥ 109.
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Choose **Load Temporary Add-on…** and select `extension-browser-nyt-games-v2.xpi`.
+3. Confirm the permissions prompt.
 
-### Firefox — `.zip` (MV2, legacy)
+Unsigned local `.xpi` files cannot be permanently installed in release Firefox.
+A permanent install requires a Mozilla-signed package.
+
+### Firefox — `.zip` (MV2, unpacked)
 
 1. Unzip `extension-browser-nyt-games-v2.zip`.
 2. `about:debugging` → **This Firefox** → **Load Temporary Add-on** →
    select `manifest.json`.
 
 > [!NOTE]
-> Temporary add-ons are removed when Firefox restarts. For a permanent MV2
-> install, use Firefox's `xpinstall.signatures.required` workaround or
-> prefer the `.xpi`.
+> Temporary add-ons are removed when Firefox restarts. For a permanent
+> install, use a Mozilla-signed `.xpi`.
 
 ## From a local build
 

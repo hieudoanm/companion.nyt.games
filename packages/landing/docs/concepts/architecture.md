@@ -14,10 +14,10 @@ The smallest of the three — a single content script that injects a
 stylesheet, rebuilds the login/forgot/forget pages into cards, and mounts a
 floating widget for quick actions and theme control.
 
-| Piece            | Role                                                                                                                        |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Piece            | Role                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `content` script | Matches `www.nytimes.com/games/login` + `/forgot` + `/forget`, injects bundled CSS, restructures the DOM into centered cards |
-| `manifest v2/v3` | Two builds from one source — MV3 for Chrome/Edge/Firefox ≥ 109, MV2 for legacy                                              |
+| `manifest v2/v3` | Two builds from one source — MV3 for Chrome/Edge/Chromium, MV2 for Firefox/legacy                                            |
 
 No background worker, no popup, no network requests, no remote code — the
 stylesheet and widget ship inside the extension bundle.

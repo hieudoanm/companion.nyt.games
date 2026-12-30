@@ -28,8 +28,8 @@ Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
   --chrome     Build the MV3 extension and unpack
                extension-browser-nyt-games-v3.zip for
                Chrome/Edge/Chromium (default)
-  --firefox    Build the MV3 extension and install
-               extension-browser-nyt-games-v3.xpi for Firefox ≥ 109
+  --firefox    Build the MV2 extension and install
+               extension-browser-nyt-games-v2.xpi for Firefox
   --legacy     Build the MV2 extension and unpack
                extension-browser-nyt-games-v2.zip for older browsers
   --all        Build and install both --chrome and --firefox
@@ -66,10 +66,10 @@ build_extension() {
   (cd "$REPO_ROOT" && pnpm install --frozen-lockfile)
   log "Building extension package (TypeScript esbuild + dist + artifacts)"
   (cd "$BROWSER_DIR" && make package)
-  local xpi_v3="$BROWSER_DIR/download/extension-browser-nyt-games-v3.xpi"
+  local xpi_v2="$BROWSER_DIR/download/extension-browser-nyt-games-v2.xpi"
   local zip_v3="$BROWSER_DIR/download/extension-browser-nyt-games-v3.zip"
   local zip_v2="$BROWSER_DIR/download/extension-browser-nyt-games-v2.zip"
-  [[ -f "$xpi_v3" ]] || die "Expected $xpi_v3 after make package"
+  [[ -f "$xpi_v2" ]] || die "Expected $xpi_v2 after make package"
   [[ -f "$zip_v3" ]] || die "Expected $zip_v3 after make package"
   [[ -f "$zip_v2" ]] || die "Expected $zip_v2 after make package"
 }
@@ -92,21 +92,21 @@ Next steps (Chrome/Edge/Chromium):
 EOF
 }
 
-# --- Firefox (MV3 .xpi) -----------------------------------------------------
+# --- Firefox (MV2 .xpi) -----------------------------------------------------
 install_firefox() {
   build_extension
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$BROWSER_DIR/download/extension-browser-nyt-games-v3.xpi" \
-    "$dir/extension-browser-nyt-games-v3.xpi"
-  log "Installed $dir/extension-browser-nyt-games-v3.xpi"
+  cp "$BROWSER_DIR/download/extension-browser-nyt-games-v2.xpi" \
+    "$dir/extension-browser-nyt-games-v2.xpi"
+  log "Installed $dir/extension-browser-nyt-games-v2.xpi"
   cat <<EOF
 
-Next steps (Firefox ≥ 109):
+Next steps (Firefox):
   1. Open about:debugging#/runtime/this-firefox
   2. Click "Load Temporary Add-on…" and pick:
-       $dir/extension-browser-nyt-games-v3.xpi
+       $dir/extension-browser-nyt-games-v2.xpi
   For a permanent install, the .xpi must be signed — self-hosted unsigned
   extensions are not accepted by release Firefox.
 EOF
