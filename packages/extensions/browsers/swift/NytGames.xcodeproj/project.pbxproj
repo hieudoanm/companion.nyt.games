@@ -7,27 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BFBCAFC5A02A9EE68E006413 /* HackerNewsExtension.appex in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = AB4B6B8EEB3CA32AF7553790 /* HackerNewsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CD5FB5233800798A4A5402BE /* NytGamesExtension.appex in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = B64F3CB188A0DE1550F2C9ED /* NytGamesExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		D3F29D2A62D7F40A2F817BE4 /* PBXContainerItemProxy */ = {
+		76E5D6E809D612FC8094730A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 43E359E9B8306AC62BC3CC16 /* Project object */;
+			containerPortal = 2596CEC00EF47A6DC6045006 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = DA188D58AE1EE51F73460DBE;
-			remoteInfo = HackerNewsExtension;
+			remoteGlobalIDString = AB92788CA487BCBE75A28D94;
+			remoteInfo = NytGamesExtension;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		59D3636B6E4E22DDDF64C1CE /* Embed Dependencies */ = {
+		C7B3433EE296A2D83EB55DC2 /* Embed Dependencies */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				BFBCAFC5A02A9EE68E006413 /* HackerNewsExtension.appex in Embed Dependencies */,
+				CD5FB5233800798A4A5402BE /* NytGamesExtension.appex in Embed Dependencies */,
 			);
 			name = "Embed Dependencies";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -35,31 +35,22 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		6F906F12DF421D1E29577C4E /* HackerNews.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HackerNews.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AB4B6B8EEB3CA32AF7553790 /* HackerNewsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HackerNewsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CBB57AB8202A596657841AF /* NytGames.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NytGames.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B64F3CB188A0DE1550F2C9ED /* NytGamesExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NytGamesExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		F59838CA2AE30EFD58616E54 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		4D2ED50302529AFD068F0BDA /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				.gitkeep,
 			);
-			target = DA188D58AE1EE51F73460DBE /* HackerNewsExtension */;
+			target = AB92788CA487BCBE75A28D94 /* NytGamesExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		351B897C294687EE6C86452E /* Handler */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = Handler;
-			sourceTree = "<group>";
-		};
-		9D17F22C7E841C1716AE167A /* App */ = {
+		4B65CFFD033C25CEA17D8F29 /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			explicitFileTypes = {
 			};
@@ -68,10 +59,19 @@
 			path = App;
 			sourceTree = "<group>";
 		};
-		D27C66ACD9FD395A5AA3EA66 /* Resources */ = {
+		BC3F6B317CCCF3034F103E48 /* Handler */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Handler;
+			sourceTree = "<group>";
+		};
+		C1DDB65FC1D8EF76B0EC9085 /* Resources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				F59838CA2AE30EFD58616E54 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				4D2ED50302529AFD068F0BDA /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
 			);
 			explicitFileTypes = {
 			};
@@ -84,21 +84,21 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
-		77EA97E8FED0128BB8D8C6BE = {
+		9876E22A747DEBCC139FA75B = {
 			isa = PBXGroup;
 			children = (
-				9D17F22C7E841C1716AE167A /* App */,
-				351B897C294687EE6C86452E /* Handler */,
-				D27C66ACD9FD395A5AA3EA66 /* Resources */,
-				EA92AB24154C5CA4164DA0DB /* Products */,
+				4B65CFFD033C25CEA17D8F29 /* App */,
+				BC3F6B317CCCF3034F103E48 /* Handler */,
+				C1DDB65FC1D8EF76B0EC9085 /* Resources */,
+				F3DC8D06E0930B8D53FCF241 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		EA92AB24154C5CA4164DA0DB /* Products */ = {
+		F3DC8D06E0930B8D53FCF241 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6F906F12DF421D1E29577C4E /* HackerNews.app */,
-				AB4B6B8EEB3CA32AF7553790 /* HackerNewsExtension.appex */,
+				8CBB57AB8202A596657841AF /* NytGames.app */,
+				B64F3CB188A0DE1550F2C9ED /* NytGamesExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -106,55 +106,55 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		1EA42FC82146D03BE171BC36 /* HackerNews */ = {
+		6AFF12DAE188C5D6C04D31F9 /* NytGames */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0865E67EEA591584CDECA572 /* Build configuration list for PBXNativeTarget "HackerNews" */;
+			buildConfigurationList = BF6999A53C859781332BEA4A /* Build configuration list for PBXNativeTarget "NytGames" */;
 			buildPhases = (
-				A32246A57A47FEF9CCDD2F3C /* Sources */,
-				7ECC37E6456AF07E06D68D90 /* Resources */,
-				59D3636B6E4E22DDDF64C1CE /* Embed Dependencies */,
+				4B5966143B43DECAB910874E /* Sources */,
+				0269224AE72C91633E84239B /* Resources */,
+				C7B3433EE296A2D83EB55DC2 /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				789555727A9C6A6F743E94AD /* PBXTargetDependency */,
+				2BF979AF9445217715EA9F25 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				9D17F22C7E841C1716AE167A /* App */,
+				4B65CFFD033C25CEA17D8F29 /* App */,
 			);
-			name = HackerNews;
+			name = NytGames;
 			packageProductDependencies = (
 			);
-			productName = HackerNews;
-			productReference = 6F906F12DF421D1E29577C4E /* HackerNews.app */;
+			productName = NytGames;
+			productReference = 8CBB57AB8202A596657841AF /* NytGames.app */;
 			productType = "com.apple.product-type.application";
 		};
-		DA188D58AE1EE51F73460DBE /* HackerNewsExtension */ = {
+		AB92788CA487BCBE75A28D94 /* NytGamesExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = BF10C526DDE93011B81BA3F7 /* Build configuration list for PBXNativeTarget "HackerNewsExtension" */;
+			buildConfigurationList = 2A12E0B499AFDC7D75CB7A4C /* Build configuration list for PBXNativeTarget "NytGamesExtension" */;
 			buildPhases = (
-				0E59DDC659E17CFFAB989F69 /* Sources */,
-				4A6DD78FB31D6F21795B8851 /* Resources */,
+				EE92327A1CD5F69B4DEB0C23 /* Sources */,
+				70ED27D227740C2614998AEF /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				351B897C294687EE6C86452E /* Handler */,
-				D27C66ACD9FD395A5AA3EA66 /* Resources */,
+				BC3F6B317CCCF3034F103E48 /* Handler */,
+				C1DDB65FC1D8EF76B0EC9085 /* Resources */,
 			);
-			name = HackerNewsExtension;
+			name = NytGamesExtension;
 			packageProductDependencies = (
 			);
-			productName = HackerNewsExtension;
-			productReference = AB4B6B8EEB3CA32AF7553790 /* HackerNewsExtension.appex */;
+			productName = NytGamesExtension;
+			productReference = B64F3CB188A0DE1550F2C9ED /* NytGamesExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		43E359E9B8306AC62BC3CC16 /* Project object */ = {
+		2596CEC00EF47A6DC6045006 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
@@ -162,35 +162,35 @@
 				TargetAttributes = {
 				};
 			};
-			buildConfigurationList = 9F3E08AAF98F6D673A1BA605 /* Build configuration list for PBXProject "HackerNews" */;
+			buildConfigurationList = A1A047ADE238AC65BDBCB402 /* Build configuration list for PBXProject "NytGames" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
 			);
-			mainGroup = 77EA97E8FED0128BB8D8C6BE;
+			mainGroup = 9876E22A747DEBCC139FA75B;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = EA92AB24154C5CA4164DA0DB /* Products */;
+			productRefGroup = F3DC8D06E0930B8D53FCF241 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				1EA42FC82146D03BE171BC36 /* HackerNews */,
-				DA188D58AE1EE51F73460DBE /* HackerNewsExtension */,
+				6AFF12DAE188C5D6C04D31F9 /* NytGames */,
+				AB92788CA487BCBE75A28D94 /* NytGamesExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		4A6DD78FB31D6F21795B8851 /* Resources */ = {
+		0269224AE72C91633E84239B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7ECC37E6456AF07E06D68D90 /* Resources */ = {
+		70ED27D227740C2614998AEF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -200,14 +200,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		0E59DDC659E17CFFAB989F69 /* Sources */ = {
+		4B5966143B43DECAB910874E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A32246A57A47FEF9CCDD2F3C /* Sources */ = {
+		EE92327A1CD5F69B4DEB0C23 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -217,15 +217,103 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		789555727A9C6A6F743E94AD /* PBXTargetDependency */ = {
+		2BF979AF9445217715EA9F25 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = DA188D58AE1EE51F73460DBE /* HackerNewsExtension */;
-			targetProxy = D3F29D2A62D7F40A2F817BE4 /* PBXContainerItemProxy */;
+			target = AB92788CA487BCBE75A28D94 /* NytGamesExtension */;
+			targetProxy = 76E5D6E809D612FC8094730A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		569DD3294506D847FD3B16FA /* Release */ = {
+		061223E33DFFBB31F5D7F4F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.nyt-games.extension";
+				PRODUCT_NAME = "NYT Games Companion Extension";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		1135EFDA787BC7DBBA0DB0AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.nyt-games.extension";
+				PRODUCT_NAME = "NYT Games Companion Extension";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		289A23E6DDE82582E2B1C091 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		39F72B1E44B70F7AC9A1E952 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -236,13 +324,30 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news";
-				PRODUCT_NAME = "Hacker News Companion";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.nyt-games";
+				PRODUCT_NAME = "NYT Games Companion";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		8FEDFC6E6EA407AC01ABEEDE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.nyt-games";
+				PRODUCT_NAME = "NYT Games Companion";
 				SDKROOT = macosx;
 			};
 			name = Release;
 		};
-		5BFBE9FF158DCACDFBE113B7 /* Debug */ = {
+		C088C8ADE8CF2184883387DA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -305,142 +410,37 @@
 			};
 			name = Debug;
 		};
-		600D0ADA313C2D657EF86775 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_FILE = Extension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news.extension";
-				PRODUCT_NAME = "Hacker News Companion Extension";
-				SDKROOT = macosx;
-			};
-			name = Debug;
-		};
-		9D0296EE3509C4E84867E525 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		AC824AFF732D09150A9E8F67 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_FILE = Extension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news.extension";
-				PRODUCT_NAME = "Hacker News Companion Extension";
-				SDKROOT = macosx;
-			};
-			name = Release;
-		};
-		F2C43AD656502C60148539AE /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news";
-				PRODUCT_NAME = "Hacker News Companion";
-				SDKROOT = macosx;
-			};
-			name = Debug;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0865E67EEA591584CDECA572 /* Build configuration list for PBXNativeTarget "HackerNews" */ = {
+		2A12E0B499AFDC7D75CB7A4C /* Build configuration list for PBXNativeTarget "NytGamesExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F2C43AD656502C60148539AE /* Debug */,
-				569DD3294506D847FD3B16FA /* Release */,
+				1135EFDA787BC7DBBA0DB0AD /* Debug */,
+				061223E33DFFBB31F5D7F4F4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		9F3E08AAF98F6D673A1BA605 /* Build configuration list for PBXProject "HackerNews" */ = {
+		A1A047ADE238AC65BDBCB402 /* Build configuration list for PBXProject "NytGames" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				5BFBE9FF158DCACDFBE113B7 /* Debug */,
-				9D0296EE3509C4E84867E525 /* Release */,
+				C088C8ADE8CF2184883387DA /* Debug */,
+				289A23E6DDE82582E2B1C091 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		BF10C526DDE93011B81BA3F7 /* Build configuration list for PBXNativeTarget "HackerNewsExtension" */ = {
+		BF6999A53C859781332BEA4A /* Build configuration list for PBXNativeTarget "NytGames" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				600D0ADA313C2D657EF86775 /* Debug */,
-				AC824AFF732D09150A9E8F67 /* Release */,
+				39F72B1E44B70F7AC9A1E952 /* Debug */,
+				8FEDFC6E6EA407AC01ABEEDE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 43E359E9B8306AC62BC3CC16 /* Project object */;
+	rootObject = 2596CEC00EF47A6DC6045006 /* Project object */;
 }

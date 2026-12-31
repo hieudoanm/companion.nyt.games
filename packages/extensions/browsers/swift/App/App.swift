@@ -1,10 +1,10 @@
 import SwiftUI
 
 @main
-struct HackerNewsApp: App {
+struct NytGamesApp: App {
     var body: some Scene {
         Settings {
-            Text("Hacker News Companion is enabled in Safari → Settings → Extensions.")
+            Text("NYT Games Companion is enabled in Safari → Settings → Extensions.")
                 .padding()
         }
     }

@@ -1,4 +1,4 @@
-name: HackerNews
+name: NytGames
 options:
   bundleIdPrefix: com.hieudoan
   developmentLanguage: en
@@ -10,25 +10,25 @@ settings:
     SWIFT_VERSION: '5.0'
     MACOSX_DEPLOYMENT_TARGET: '13.0'
 targets:
-  HackerNews:
+  NytGames:
     type: application
     platform: macOS
     sources:
       - path: App
         type: syncedFolder
     dependencies:
-      - target: HackerNewsExtension
+      - target: NytGamesExtension
         embed: true
         link: false
         copy:
           destination: plugins
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.hacker-news
-        PRODUCT_NAME: Hacker News Companion
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.nyt-games
+        PRODUCT_NAME: NYT Games Companion
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-  HackerNewsExtension:
+  NytGamesExtension:
     type: app-extension
     platform: macOS
     sources:
@@ -42,12 +42,12 @@ targets:
           - icons
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.hacker-news.extension
-        PRODUCT_NAME: Hacker News Companion Extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.nyt-games.extension
+        PRODUCT_NAME: NYT Games Companion Extension
         INFOPLIST_FILE: Extension/Info.plist
 schemes:
-  HackerNews:
+  NytGames:
     build:
       targets:
-        HackerNews: all
-        HackerNewsExtension: all
+        NytGames: all
+        NytGamesExtension: all

@@ -2,7 +2,7 @@ import SafariServices
 import os.log
 
 private let logger = Logger(
-    subsystem: "com.hieudoan.hacker-news.extension",
+    subsystem: "com.hieudoan.nyt-games.extension",
     category: "SafariWebExtensionHandler"
 )
 

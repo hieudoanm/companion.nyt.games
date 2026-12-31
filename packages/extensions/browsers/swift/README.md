@@ -1,14 +1,27 @@
 # Safari extension
 
 The Chromium/Firefox-style web extension source lives in `../typescript`.
+This directory contains the SwiftUI host app, Safari web-extension handler,
+and a committed Xcode project (`NytGames.xcodeproj`) generated with
+[xcodegen](https://github.com/yonaskolb/XcodeGen) from `project.yml`.
 
-After running `npm run build` from the repository root, generate a Safari extension project with Apple's converter:
+Build and package with:
+
+```sh
+cd packages/extensions/browsers
+make safari
+```
+
+That refreshes the TypeScript MV3 build, copies `../typescript/dist/v3` into
+`Resources/`, builds the app with `xcodebuild`, and produces
+`../download/extension-browser-nyt-games-safari.zip`.
+
+To regenerate the Xcode project after changing `project.yml`:
 
 ```sh
 cd packages/extensions/browsers/swift
-xcrun safari-web-extension-converter ../typescript/dist --project-location . --app-name "NYT Games Companion" --bundle-identifier com.example.companion-nyt-games
+xcodegen --spec project.yml
 ```
 
-Open the generated Xcode project, sign the extension with your Apple development team, then enable it in Safari's extension settings.
-
-The converter command is intentionally not run as part of the normal build because it requires Xcode and generates machine-specific project files.
+Sign the extension with your Apple development team (`SAFARI_IDENTITY`) for
+distribution, then enable it in Safari's extension settings.
