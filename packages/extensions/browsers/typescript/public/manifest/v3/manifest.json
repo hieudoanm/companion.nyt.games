@@ -23,9 +23,7 @@
         "https://www.nytimes.com/games/connections*",
         "https://www.nytimes.com/games/strands*"
       ],
-      "js": [
-        "content.js"
-      ],
+      "js": ["content.js"],
       "run_at": "document_idle"
     }
   ],
@@ -35,20 +33,14 @@
     "gecko": {
       "id": "nyt-games-browser@hieudoanm.github.io",
       "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
+        "required": ["none"]
       }
     }
   },
   "web_accessible_resources": [
     {
-      "resources": [
-        "icons/icon-128.png"
-      ],
-      "matches": [
-        "https://www.nytimes.com/*"
-      ]
+      "resources": ["icons/icon-128.png"],
+      "matches": ["https://www.nytimes.com/*"]
     }
   ]
 }

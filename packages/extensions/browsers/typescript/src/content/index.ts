@@ -106,13 +106,15 @@ const PANEL_CSS = `
   .error { background: #fff1f2; color: #be123c; }
 `;
 
-
 function nodesFromHtml(html: string): Node[] {
   const parsed = new DOMParser().parseFromString(html, 'text/html');
   return Array.from(parsed.body.childNodes);
 }
 
-function statusParagraph(className: string, message: string): HTMLParagraphElement {
+function statusParagraph(
+  className: string,
+  message: string
+): HTMLParagraphElement {
   const paragraph = document.createElement('p');
   paragraph.className = className;
   paragraph.textContent = message;
@@ -129,9 +131,13 @@ export function mountCompanionPanel(game: GameName): HTMLElement {
   document.getElementById(HOST_ID)?.remove();
   const host = document.createElement('div');
   host.id = HOST_ID;
-  host.style.cssText = 'all:initial;position:fixed;top:20px;right:20px;z-index:2147483647;display:block';
+  host.style.cssText =
+    'all:initial;position:fixed;top:20px;right:20px;z-index:2147483647;display:block';
   const shadow = host.attachShadow({ mode: 'open' });
-  const iconUrl = typeof chrome === 'undefined' ? 'icons/icon-128.png' : chrome.runtime.getURL('icons/icon-128.png');
+  const iconUrl =
+    typeof chrome === 'undefined'
+      ? 'icons/icon-128.png'
+      : chrome.runtime.getURL('icons/icon-128.png');
   const style = document.createElement('style');
   style.textContent = PANEL_CSS;
   shadow.replaceChildren(
@@ -147,9 +153,11 @@ export function mountCompanionPanel(game: GameName): HTMLElement {
         <div class="content"></div>
       </section>`)
   );
-  shadow.querySelector<HTMLElement>('.content')?.replaceChildren(
-    statusParagraph('loading', 'Open the companion to load today’s puzzle.')
-  );
+  shadow
+    .querySelector<HTMLElement>('.content')
+    ?.replaceChildren(
+      statusParagraph('loading', 'Open the companion to load today’s puzzle.')
+    );
 
   const launcher = shadow.querySelector<HTMLButtonElement>('.launcher')!;
   const panel = shadow.querySelector<HTMLElement>('.panel')!;
@@ -159,15 +167,29 @@ export function mountCompanionPanel(game: GameName): HTMLElement {
 
   async function load(): Promise<void> {
     if (loading) return loading;
-    content.replaceChildren(statusParagraph('loading', 'Loading puzzle answers and definitions…'));
+    content.replaceChildren(
+      statusParagraph('loading', 'Loading puzzle answers and definitions…')
+    );
     loading = (async () => {
       try {
-        const response = await sendMessage({ type: 'load-game', game, date: todayIsoDate() });
-        if (!response?.ok || !response.payload) throw new Error(response?.error ?? 'Unable to load puzzle');
-        content.replaceChildren(...nodesFromHtml(renderGamePayload(response.payload)));
+        const response = await sendMessage({
+          type: 'load-game',
+          game,
+          date: todayIsoDate(),
+        });
+        if (!response?.ok || !response.payload)
+          throw new Error(response?.error ?? 'Unable to load puzzle');
+        content.replaceChildren(
+          ...nodesFromHtml(renderGamePayload(response.payload))
+        );
         loaded = true;
       } catch (error) {
-        content.replaceChildren(statusParagraph('error', error instanceof Error ? error.message : String(error)));
+        content.replaceChildren(
+          statusParagraph(
+            'error',
+            error instanceof Error ? error.message : String(error)
+          )
+        );
       } finally {
         loading = null;
       }
@@ -181,7 +203,9 @@ export function mountCompanionPanel(game: GameName): HTMLElement {
     if (!loaded) void load();
   });
   panel.addEventListener('click', (event) => {
-    const action = (event.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.action;
+    const action = (event.target as HTMLElement).closest<HTMLButtonElement>(
+      'button'
+    )?.dataset.action;
     if (action === 'close') {
       panel.hidden = true;
       launcher.hidden = false;

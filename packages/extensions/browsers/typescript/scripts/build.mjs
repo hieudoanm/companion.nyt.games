@@ -19,7 +19,7 @@ await Promise.all([
     platform: 'neutral',
     format: 'esm',
     outfile: join(distDir, 'lib/api.js'),
-    sourcemap: true
+    sourcemap: true,
   }),
   build({
     entryPoints: ['src/cli.ts'],
@@ -28,7 +28,7 @@ await Promise.all([
     format: 'esm',
     outfile: join(distDir, 'cli.js'),
     sourcemap: true,
-    banner: { js: '#!/usr/bin/env node' }
+    banner: { js: '#!/usr/bin/env node' },
   }),
   build({
     entryPoints: ['src/content/index.ts'],
@@ -36,7 +36,7 @@ await Promise.all([
     platform: 'browser',
     format: 'iife',
     outfile: join(buildDir, 'content.js'),
-    sourcemap: true
+    sourcemap: true,
   }),
   build({
     entryPoints: ['src/background.ts'],
@@ -44,8 +44,8 @@ await Promise.all([
     platform: 'browser',
     format: 'iife',
     outfile: join(buildDir, 'background.js'),
-    sourcemap: true
-  })
+    sourcemap: true,
+  }),
 ]);
 
 for (const targetDir of [v2Dir, v3Dir]) {

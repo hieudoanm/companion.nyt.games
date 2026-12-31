@@ -5,7 +5,7 @@ export const NYT_HOST = 'www.nytimes.com';
 export const TARGET_PATHS = [
   '/games/wordle',
   '/games/connections',
-  '/games/strands'
+  '/games/strands',
 ] as const;
 
 function normalizedGamePath(pathname: string): string {

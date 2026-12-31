@@ -5,7 +5,7 @@ import {
   type DefinitionMap,
   type GamePayload,
   type StrandsPuzzle,
-  type WordlePuzzle
+  type WordlePuzzle,
 } from './api.js';
 
 export function escapeHtml(value: unknown): string {
@@ -25,7 +25,10 @@ function definedWord(word: string, definitions: DefinitionMap): string {
   return `<li><strong>${escapeHtml(word)}</strong><small>${escapeHtml(definitionText(definitions, word))}</small></li>`;
 }
 
-export function renderWordle(puzzle: WordlePuzzle, definitions: DefinitionMap): string {
+export function renderWordle(
+  puzzle: WordlePuzzle,
+  definitions: DefinitionMap
+): string {
   return `
     <section class="game-wordle">
       <p class="eyebrow">Wordle</p>
@@ -35,7 +38,10 @@ export function renderWordle(puzzle: WordlePuzzle, definitions: DefinitionMap): 
     </section>`;
 }
 
-export function renderStrands(puzzle: StrandsPuzzle, definitions: DefinitionMap): string {
+export function renderStrands(
+  puzzle: StrandsPuzzle,
+  definitions: DefinitionMap
+): string {
   const words = [...puzzle.themeWords, puzzle.spangram];
   return `
     <section class="game-strands">
@@ -47,7 +53,10 @@ export function renderStrands(puzzle: StrandsPuzzle, definitions: DefinitionMap)
     </section>`;
 }
 
-export function renderConnections(puzzle: ConnectionsPuzzle, definitions: DefinitionMap): string {
+export function renderConnections(
+  puzzle: ConnectionsPuzzle,
+  definitions: DefinitionMap
+): string {
   return `
     <section class="game-connections">
       <p class="eyebrow">Connections</p>
@@ -71,7 +80,12 @@ export function renderConnections(puzzle: ConnectionsPuzzle, definitions: Defini
 }
 
 export function renderGamePayload(payload: GamePayload): string {
-  if (payload.game === 'wordle') return renderWordle(payload.puzzle as WordlePuzzle, payload.definitions);
-  if (payload.game === 'strands') return renderStrands(payload.puzzle as StrandsPuzzle, payload.definitions);
-  return renderConnections(payload.puzzle as ConnectionsPuzzle, payload.definitions);
+  if (payload.game === 'wordle')
+    return renderWordle(payload.puzzle as WordlePuzzle, payload.definitions);
+  if (payload.game === 'strands')
+    return renderStrands(payload.puzzle as StrandsPuzzle, payload.definitions);
+  return renderConnections(
+    payload.puzzle as ConnectionsPuzzle,
+    payload.definitions
+  );
 }

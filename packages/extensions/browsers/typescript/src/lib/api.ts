@@ -1,5 +1,6 @@
 export const WORDS_API_WHEN = '2026-12-29T23:15:33.676Z';
-export const WORDS_API_ENCRYPTED = '8cfdb18ce723919be89807bdec58bfbcaeb32e0936f891b8';
+export const WORDS_API_ENCRYPTED =
+  '8cfdb18ce723919be89807bdec58bfbcaeb32e0936f891b8';
 
 export type GameName = 'wordle' | 'strands' | 'connections';
 
@@ -107,11 +108,15 @@ export function nytGameUrl(game: GameName, date: string): string {
   return `https://www.nytimes.com/svc/${game}/v2/${date}.json`;
 }
 
-export function wordsApiUrl(path = '', query: Record<string, string> = {}): string {
+export function wordsApiUrl(
+  path = '',
+  query: Record<string, string> = {}
+): string {
   const url = new URL(`https://www.wordsapi.com/mashape/words${path}`);
   url.searchParams.set('when', WORDS_API_WHEN);
   url.searchParams.set('encrypted', WORDS_API_ENCRYPTED);
-  for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
+  for (const [key, value] of Object.entries(query))
+    url.searchParams.set(key, value);
   return url.toString();
 }
 
@@ -126,8 +131,8 @@ export function definitionUrl(word: string): string {
 async function fetchJson<T>(input: string | URL): Promise<T> {
   const response = await fetch(input, {
     headers: {
-      accept: 'application/json'
-    }
+      accept: 'application/json',
+    },
   });
   if (!response.ok) {
     const url = typeof input === 'string' ? input : input.toString();
@@ -144,7 +149,9 @@ export function fetchStrands(date = todayIsoDate()): Promise<StrandsPuzzle> {
   return fetchJson<StrandsPuzzle>(nytGameUrl('strands', date));
 }
 
-export function fetchConnections(date = todayIsoDate()): Promise<ConnectionsPuzzle> {
+export function fetchConnections(
+  date = todayIsoDate()
+): Promise<ConnectionsPuzzle> {
   return fetchJson<ConnectionsPuzzle>(nytGameUrl('connections', date));
 }
 
@@ -154,35 +161,41 @@ export function fetchNytGame(game: GameName, date = todayIsoDate()) {
   return fetchConnections(date);
 }
 
-export async function fetchDefinition(word: string): Promise<WordsApiDefinition> {
+export async function fetchDefinition(
+  word: string
+): Promise<WordsApiDefinition> {
   const normalized = normalizeWord(word);
   const response = await fetch(definitionUrl(normalized), {
     headers: {
-      accept: 'application/json'
-    }
+      accept: 'application/json',
+    },
   });
   if (response.status === 404) {
     return {
       word: normalized,
       results: [],
       notFound: true,
-      error: 'No WordsAPI definition found'
+      error: 'No WordsAPI definition found',
     };
   }
   if (!response.ok) {
-    throw new Error(`WordsAPI definition request failed (${response.status}) for ${normalized}`);
+    throw new Error(
+      `WordsAPI definition request failed (${response.status}) for ${normalized}`
+    );
   }
   return response.json() as Promise<WordsApiDefinition>;
 }
 
-export async function fetchAllWords(limit = 1_000_000): Promise<WordsApiWordList> {
+export async function fetchAllWords(
+  limit = 1_000_000
+): Promise<WordsApiWordList> {
   const payload = await fetchJson<WordsApiWordList>(allWordsUrl(limit));
   return {
     query: payload.query,
     results: {
       total: payload.results?.total ?? payload.results?.data?.length ?? 0,
-      data: payload.results?.data ?? []
-    }
+      data: payload.results?.data ?? [],
+    },
   };
 }
 
@@ -197,12 +210,20 @@ export function strandsAnswerWords(puzzle: StrandsPuzzle): string[] {
   return [...puzzle.themeWords, puzzle.spangram];
 }
 
-export function firstDefinition(definition: WordsApiDefinition | undefined): string {
-  const first = definition?.results?.find((result) => result.definition)?.definition;
+export function firstDefinition(
+  definition: WordsApiDefinition | undefined
+): string {
+  const first = definition?.results?.find(
+    (result) => result.definition
+  )?.definition;
   return first ?? definition?.error ?? 'No definition found';
 }
 
-export async function mapWithConcurrency<T, R>(items: T[], concurrency: number, mapper: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapWithConcurrency<T, R>(
+  items: T[],
+  concurrency: number,
+  mapper: (item: T) => Promise<R>
+): Promise<R[]> {
   const output: R[] = new Array(items.length);
   let index = 0;
   await Promise.all(
@@ -219,31 +240,41 @@ export async function mapWithConcurrency<T, R>(items: T[], concurrency: number, 
 export async function definitionsFor(words: string[]): Promise<DefinitionMap> {
   const unique = [...new Set(words.map(normalizeWord))];
   const definitions = await mapWithConcurrency(unique, 4, fetchDefinition);
-  return Object.fromEntries(definitions.map((definition) => [definition.word, definition]));
+  return Object.fromEntries(
+    definitions.map((definition) => [definition.word, definition])
+  );
 }
 
-function answerWordsFor(game: GameName, puzzle: WordlePuzzle | StrandsPuzzle | ConnectionsPuzzle): string[] {
+function answerWordsFor(
+  game: GameName,
+  puzzle: WordlePuzzle | StrandsPuzzle | ConnectionsPuzzle
+): string[] {
   if (game === 'wordle') return [(puzzle as WordlePuzzle).solution];
   if (game === 'strands') return strandsAnswerWords(puzzle as StrandsPuzzle);
   return connectionsWords(puzzle as ConnectionsPuzzle);
 }
 
-export async function loadGame(game: GameName, date = todayIsoDate()): Promise<GamePayload> {
+export async function loadGame(
+  game: GameName,
+  date = todayIsoDate()
+): Promise<GamePayload> {
   const puzzle = await fetchNytGame(game, date);
   const definitions = await definitionsFor(answerWordsFor(game, puzzle));
   return { game, date, puzzle, definitions };
 }
 
-export async function loadAllGames(date = todayIsoDate()): Promise<AllGamesPayload> {
+export async function loadAllGames(
+  date = todayIsoDate()
+): Promise<AllGamesPayload> {
   const [wordle, strands, connections] = await Promise.all([
     fetchWordle(date),
     fetchStrands(date),
-    fetchConnections(date)
+    fetchConnections(date),
   ]);
   const definitions = await definitionsFor([
     wordle.solution,
     ...strandsAnswerWords(strands),
-    ...connectionsWords(connections)
+    ...connectionsWords(connections),
   ]);
   return { date, wordle, strands, connections, definitions };
 }

@@ -8,17 +8,9 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     },
-    "types": [
-      "chrome",
-      "node"
-    ]
+    "types": ["chrome", "node"]
   },
-  "include": [
-    "src/**/*.ts",
-    "vitest.config.mts"
-  ]
+  "include": ["src/**/*.ts", "vitest.config.mts"]
 }

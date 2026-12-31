@@ -9,8 +9,8 @@ order: 10
 
 The extension targets exactly three NYT Games pages:
 
-| Page           | URL                           | Result                                                |
-| -------------- | ----------------------------- | ----------------------------------------------------- |
+| Page           | URL                            | Result                                                |
+| -------------- | ------------------------------ | ----------------------------------------------------- |
 | Login          | `www.nytimes.com/games/login`  | Centered card with the Login and Create Account forms |
 | Password reset | `www.nytimes.com/games/forgot` | Centered card with the Reset your password form       |
 | Reset alias    | `www.nytimes.com/games/forget` | The same centered password-reset card                 |

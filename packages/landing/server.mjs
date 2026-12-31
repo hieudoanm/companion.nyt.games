@@ -10,7 +10,7 @@ import {
   fetchWordle,
   fetchAllWords,
   loadAllGames,
-  todayIsoDate
+  todayIsoDate,
 } from '../extensions/browsers/typescript/dist/lib/api.js';
 
 const port = Number(process.env.PORT ?? 4173);
@@ -46,14 +46,14 @@ async function wordsStatus({ includeWords = false, refresh = false, download = f
     total: parsed.results?.total ?? data.length,
     count: data.length,
     firstWords: data.slice(0, 5),
-    lastWords: data.slice(-5)
+    lastWords: data.slice(-5),
   };
 }
 
 function sendJson(response, status, payload) {
   response.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
-    'access-control-allow-origin': '*'
+    'access-control-allow-origin': '*',
   });
   response.end(JSON.stringify(payload));
 }
@@ -71,7 +71,7 @@ const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 async function serveStatic(response, pathname) {
@@ -86,7 +86,7 @@ async function serveStatic(response, pathname) {
     const content = await readFile(filePath);
     response.writeHead(200, {
       'content-type': mimeTypes[extname(filePath)] ?? 'application/octet-stream',
-      'cache-control': 'no-store'
+      'cache-control': 'no-store',
     });
     response.end(content);
   } catch {
@@ -124,11 +124,15 @@ const server = createServer(async (request, response) => {
       return;
     }
     if (url.pathname === '/api/words') {
-      sendJson(response, 200, await wordsStatus({
-        includeWords: url.searchParams.get('include') === '1',
-        refresh: url.searchParams.get('refresh') === '1',
-        download: url.searchParams.get('download') === '1'
-      }));
+      sendJson(
+        response,
+        200,
+        await wordsStatus({
+          includeWords: url.searchParams.get('include') === '1',
+          refresh: url.searchParams.get('refresh') === '1',
+          download: url.searchParams.get('download') === '1',
+        }),
+      );
       return;
     }
 

@@ -14,7 +14,7 @@ import {
   normalizeWord,
   strandsAnswerWords,
   todayIsoDate,
-  type AllGamesPayload
+  type AllGamesPayload,
 } from './lib/api.js';
 
 function usage(): string {
@@ -43,7 +43,10 @@ function defaultWordsFile(): string {
   return resolve(packageDir, '../../../data/src/words.json');
 }
 
-function definitionText(definitions: AllGamesPayload['definitions'], word: string): string {
+function definitionText(
+  definitions: AllGamesPayload['definitions'],
+  word: string
+): string {
   return firstDefinition(definitions[normalizeWord(word)]);
 }
 
@@ -51,7 +54,9 @@ function printText(payload: AllGamesPayload): void {
   const { wordle, strands, connections, definitions } = payload;
   console.log(`NYT Games Companion — ${payload.date}`);
   console.log('\nWordle');
-  console.log(`  ${wordle.solution.toUpperCase()} — ${definitionText(definitions, wordle.solution)}`);
+  console.log(
+    `  ${wordle.solution.toUpperCase()} — ${definitionText(definitions, wordle.solution)}`
+  );
   console.log('\nStrands');
   console.log(`  Clue: ${strands.clue}`);
   console.log(`  Spangram: ${strands.spangram}`);
@@ -61,14 +66,20 @@ function printText(payload: AllGamesPayload): void {
   console.log('\nConnections');
   for (const category of connections.categories) {
     console.log(`  ${category.title}`);
-    for (const card of [...category.cards].sort((a, b) => a.position - b.position)) {
-      console.log(`    ${card.content} — ${definitionText(definitions, card.content)}`);
+    for (const card of [...category.cards].sort(
+      (a, b) => a.position - b.position
+    )) {
+      console.log(
+        `    ${card.content} — ${definitionText(definitions, card.content)}`
+      );
     }
   }
 }
 
-async function main(): Promise<void> {
-  const [command, ...args] = process.argv.slice(2).filter((arg) => arg !== '--');
+export async function main(): Promise<void> {
+  const [command, ...args] = process.argv
+    .slice(2)
+    .filter((arg) => arg !== '--');
   if (!command || command === '--help' || command === '-h') {
     console.log(usage());
     return;
@@ -79,12 +90,15 @@ async function main(): Promise<void> {
   const date = isDate(cleanArgs[0]) ? cleanArgs[0] : todayIsoDate();
 
   if (command === 'download-words') {
-    const requested = cleanArgs[0] && !isDate(cleanArgs[0]) ? cleanArgs[0] : defaultWordsFile();
+    const requested =
+      cleanArgs[0] && !isDate(cleanArgs[0]) ? cleanArgs[0] : defaultWordsFile();
     const output = resolve(requested);
     const words = await fetchAllWords();
     await mkdir(dirname(output), { recursive: true });
     await writeFile(output, `${JSON.stringify(words, null, 2)}\n`, 'utf8');
-    console.log(`Stored ${words.results.data.length.toLocaleString()} words in ${output}`);
+    console.log(
+      `Stored ${words.results.data.length.toLocaleString()} words in ${output}`
+    );
     return;
   }
 
@@ -102,7 +116,10 @@ async function main(): Promise<void> {
     const definition = await fetchDefinition(wordle.solution);
     const payload = { wordle, definition };
     if (json) console.log(JSON.stringify(payload, null, 2));
-    else console.log(`${date}: ${wordle.solution.toUpperCase()} — ${firstDefinition(definition)}`);
+    else
+      console.log(
+        `${date}: ${wordle.solution.toUpperCase()} — ${firstDefinition(definition)}`
+      );
     return;
   }
 
@@ -129,7 +146,9 @@ async function main(): Promise<void> {
       for (const category of connections.categories) {
         console.log(category.title);
         for (const card of category.cards) {
-          console.log(`  ${card.content} — ${definitionText(definitions, card.content)}`);
+          console.log(
+            `  ${card.content} — ${definitionText(definitions, card.content)}`
+          );
         }
       }
     }
@@ -146,7 +165,13 @@ async function main(): Promise<void> {
   throw new Error(`Unknown command: ${command}\n\n${usage()}`);
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-});
+const directRun = process.argv[1]
+  ? resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+  : false;
+
+if (directRun) {
+  void main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  });
+}

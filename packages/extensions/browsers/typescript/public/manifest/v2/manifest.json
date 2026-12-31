@@ -9,14 +9,9 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "permissions": [
-    "https://www.nytimes.com/*",
-    "https://www.wordsapi.com/*"
-  ],
+  "permissions": ["https://www.nytimes.com/*", "https://www.wordsapi.com/*"],
   "background": {
-    "scripts": [
-      "background.js"
-    ],
+    "scripts": ["background.js"],
     "persistent": false
   },
   "content_scripts": [
@@ -26,9 +21,7 @@
         "https://www.nytimes.com/games/connections*",
         "https://www.nytimes.com/games/strands*"
       ],
-      "js": [
-        "content.js"
-      ],
+      "js": ["content.js"],
       "run_at": "document_idle"
     }
   ],
@@ -38,13 +31,9 @@
     "gecko": {
       "id": "nyt-games-browser@hieudoanm.github.io",
       "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
+        "required": ["none"]
       }
     }
   },
-  "web_accessible_resources": [
-    "icons/icon-128.png"
-  ]
+  "web_accessible_resources": ["icons/icon-128.png"]
 }
