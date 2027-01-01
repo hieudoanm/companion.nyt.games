@@ -11,12 +11,12 @@ Chromium browsers and **MV2** for Firefox and legacy browsers.
 ## Install script (recommended)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.nyt.games/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/@companion.nyt.games/workspace/master/scripts/install.sh | bash
 ```
 
 Flags: `--chrome`, `--firefox`, `--legacy`, `--all`, and an optional
 destination directory. The script downloads the matching artifact from the
-[latest release](https://github.com/hieudoanm/companion.nyt.games/releases/latest).
+[latest release](https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest).
 
 ## Chromium (Chrome, Edge, Brave…)
 
@@ -41,16 +41,16 @@ Manual installation details are in
 
 The same product ships as Android (`nyt-games-android.apk`) and iOS
 (`nyt-games-ios.zip`) builds — grab them from
-[downloads](https://hieudoanm.github.io/companion.nyt.games/downloads/).
+[downloads](https://hieudoanm.github.io/@companion.nyt.games/workspace/downloads/).
 
 ## Building from source
 
 ```sh
-git clone https://github.com/hieudoanm/companion.nyt.games
-cd companion.nyt.games
+git clone https://github.com/hieudoanm/@companion.nyt.games/workspace
+cd @companion.nyt.games/workspace
 pnpm install
-pnpm --filter @companion.nyt.games/browser build   # esbuild → typescript/dist/v2 + dist/v3
+pnpm --filter @@companion.nyt.games/workspace/browser build   # esbuild → typescript/dist/v2 + dist/v3
 ```
 
 Load `typescript/dist/v3` (MV3) or `typescript/dist/v2` (MV2) unpacked as above.
-`pnpm --filter @companion.nyt.games/browser package` produces the release artifacts.
+`pnpm --filter @@companion.nyt.games/workspace/browser package` produces the release artifacts.

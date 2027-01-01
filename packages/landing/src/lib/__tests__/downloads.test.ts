@@ -9,12 +9,12 @@ import {
 describe('release URLs', () => {
   it('builds release download URLs', () => {
     expect(releaseDownloadUrl('extension-browser-nyt-games-v3.crx')).toBe(
-      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v3.crx',
+      'https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest/download/extension-browser-nyt-games-v3.crx',
     );
   });
 
   it('exposes the release page URL', () => {
-    expect(releasePageUrl).toBe('https://github.com/hieudoanm/companion.nyt.games/releases/latest');
+    expect(releasePageUrl).toBe('https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest');
   });
 });
 

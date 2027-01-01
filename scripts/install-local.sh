@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install-local.sh — Build (if needed) and install companion.nyt.games browser
+# install-local.sh — Build (if needed) and install @companion.nyt.games/workspace browser
 # extension from this checkout.
 #
 # Unlike install.sh (which downloads a prebuilt release), this script always

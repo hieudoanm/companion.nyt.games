@@ -1,5 +1,5 @@
 {
-  "name": "@companion.nyt.games/browser",
+  "name": "@@companion.nyt.games/workspace/browser",
   "version": "0.1.0",
   "private": true,
   "type": "module",

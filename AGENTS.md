@@ -6,7 +6,7 @@ Browser extension, data package, and local landing/proxy app for
 ## Structure
 
 ```text
-companion.nyt.games/
+@companion.nyt.games/workspace/
 ├── packages/
 │   ├── data/                    # WordsAPI data + validators/exporters
 │   ├── extensions/
@@ -24,7 +24,7 @@ pnpm build                                             # extension, CLI, and lan
 pnpm cli -- today                                      # answers + definitions
 pnpm cli -- download-words                             # packages/data/src/words.json
 pnpm start                                             # local web app on :4173
-pnpm --filter @companion.nyt.games/browser package     # extension archives
+pnpm --filter @@companion.nyt.games/workspace/browser package     # extension archives
 ```
 
 ## Validation

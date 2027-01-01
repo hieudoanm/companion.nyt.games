@@ -1,10 +1,10 @@
 # scripts
 
-Helper scripts for `companion.nyt.games`. Run from the repository root unless noted otherwise.
+Helper scripts for `@companion.nyt.games/workspace`. Run from the repository root unless noted otherwise.
 
 ## `install-local.sh`
 
-Build (if needed) and install companion.nyt.games browser.
+Build (if needed) and install @companion.nyt.games/workspace browser.
 
 ## `install.sh`
 

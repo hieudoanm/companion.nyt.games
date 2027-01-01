@@ -1,5 +1,5 @@
 {
-  "name": "@companion.nyt.games/data",
+  "name": "@@companion.nyt.games/workspace/data",
   "version": "0.1.0",
   "private": true,
   "type": "module",

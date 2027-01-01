@@ -24,22 +24,22 @@ describe('DownloadsPage', () => {
     const crx = screen.getByRole('link', { name: /chrome \(\.crx\)/i });
     expect(crx).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v3.crx',
+      'https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest/download/extension-browser-nyt-games-v3.crx',
     );
     const xpi = screen.getByRole('link', { name: /firefox \(\.xpi\)/i });
     expect(xpi).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/extension-browser-nyt-games-v2.xpi',
+      'https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest/download/extension-browser-nyt-games-v2.xpi',
     );
     const apk = screen.getByRole('link', { name: /android \(\.apk\)/i });
     expect(apk).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/nyt-games-android.apk',
+      'https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest/download/nyt-games-android.apk',
     );
     const ios = screen.getByRole('link', { name: /ios \(\.zip\)/i });
     expect(ios).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/companion.nyt.games/releases/latest/download/nyt-games-ios.zip',
+      'https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest/download/nyt-games-ios.zip',
     );
   });
 });

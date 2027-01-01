@@ -1,4 +1,4 @@
-# @companion.nyt.games/data
+# @@companion.nyt.games/workspace/data
 
 WordsAPI data for the NYT Games Companion.
 

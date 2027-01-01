@@ -59,7 +59,7 @@ make format-check   # prettier
 ```
 
 The same commands are available from the repository root through
-`pnpm --filter @companion.nyt.games/browser`.
+`pnpm --filter @@companion.nyt.games/workspace/browser`.
 
 ## Conventions
 
@@ -116,11 +116,11 @@ These rules are contractual — do not violate them when extending the extension
 ## Validation
 
 ```bash
-pnpm --filter @companion.nyt.games/browser typecheck
-pnpm --filter @companion.nyt.games/browser lint
-pnpm --filter @companion.nyt.games/browser test
-pnpm --filter @companion.nyt.games/browser build
-pnpm --filter @companion.nyt.games/browser package   # when touching manifests/packaging
+pnpm --filter @@companion.nyt.games/workspace/browser typecheck
+pnpm --filter @@companion.nyt.games/workspace/browser lint
+pnpm --filter @@companion.nyt.games/workspace/browser test
+pnpm --filter @@companion.nyt.games/workspace/browser build
+pnpm --filter @@companion.nyt.games/workspace/browser package   # when touching manifests/packaging
 ```
 
 Keep test coverage at or above 80%. Do not commit `typescript/dist/`,

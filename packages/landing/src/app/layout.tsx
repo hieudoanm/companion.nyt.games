@@ -10,9 +10,9 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('nytgames-
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/companion.nyt.games';
-const BASE = process.env.NODE_ENV === 'production' ? '/companion.nyt.games' : '';
-const LOGO = process.env.NODE_ENV === 'production' ? '/companion.nyt.games/logo.svg' : '/logo.svg';
+const GITHUB = 'https://github.com/hieudoanm/@companion.nyt.games/workspace';
+const BASE = process.env.NODE_ENV === 'production' ? '/@companion.nyt.games/workspace' : '';
+const LOGO = process.env.NODE_ENV === 'production' ? '/@companion.nyt.games/workspace/logo.svg' : '/logo.svg';
 const NAV_LINKS = [
   { label: 'Docs', href: '/docs/', icon: 'book' },
   { label: 'Downloads', href: '/downloads/', icon: 'download' },

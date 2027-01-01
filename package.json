@@ -1,21 +1,21 @@
 {
-  "name": "companion.nyt.games",
+  "name": "@@companion.nyt.games/workspace/workspace",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "scripts": {
-    "build": "pnpm run build:browser && pnpm --filter @companion.nyt.games/landing build",
+    "build": "pnpm run build:browser && pnpm --filter @@companion.nyt.games/workspace/landing build",
     "cli": "pnpm run build:browser && node packages/extensions/browsers/typescript/dist/cli.js",
     "words": "pnpm run cli -- download-words",
     "start": "pnpm run build:browser && node packages/landing/server.mjs",
-    "typecheck": "pnpm --filter @companion.nyt.games/browser typecheck && pnpm --filter @companion.nyt.games/data typecheck && pnpm --filter @companion.nyt.games/landing typecheck",
-    "test": "pnpm --filter @companion.nyt.games/browser test && pnpm --filter @companion.nyt.games/landing test",
-    "lint": "pnpm --filter @companion.nyt.games/browser lint && pnpm --filter @companion.nyt.games/landing lint",
-    "validate:data": "pnpm --filter @companion.nyt.games/data validate",
-    "export:wordle": "pnpm --filter @companion.nyt.games/data export:wordle",
+    "typecheck": "pnpm --filter @@companion.nyt.games/workspace/browser typecheck && pnpm --filter @@companion.nyt.games/workspace/data typecheck && pnpm --filter @@companion.nyt.games/workspace/landing typecheck",
+    "test": "pnpm --filter @@companion.nyt.games/workspace/browser test && pnpm --filter @@companion.nyt.games/workspace/landing test",
+    "lint": "pnpm --filter @@companion.nyt.games/workspace/browser lint && pnpm --filter @@companion.nyt.games/workspace/landing lint",
+    "validate:data": "pnpm --filter @@companion.nyt.games/workspace/data validate",
+    "export:wordle": "pnpm --filter @@companion.nyt.games/workspace/data export:wordle",
     "check": "pnpm run typecheck && pnpm run test && pnpm run validate:data",
-    "build:browser": "pnpm --filter @companion.nyt.games/browser build"
+    "build:browser": "pnpm --filter @@companion.nyt.games/workspace/browser build"
   },
   "engines": {
     "node": ">=20"

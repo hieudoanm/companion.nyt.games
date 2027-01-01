@@ -5,7 +5,7 @@ import Footer from '../Footer';
 const props = {
   name: 'NYT Games Companion',
   tagline: 'Browser extension · MIT',
-  githubUrl: 'https://github.com/hieudoanm/companion.nyt.games',
+  githubUrl: 'https://github.com/hieudoanm/@companion.nyt.games/workspace',
 };
 
 describe('Footer', () => {
