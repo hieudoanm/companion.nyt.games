@@ -9,7 +9,7 @@ const props = {
     { label: 'Docs', href: '/docs/' },
     { label: 'Downloads', href: '/downloads/' },
   ],
-  githubUrl: 'https://github.com/hieudoanm/@companion.nyt.games/workspace',
+  githubUrl: 'https://github.com/hieudoanm/companion.nyt.games',
 };
 
 describe('Navbar', () => {

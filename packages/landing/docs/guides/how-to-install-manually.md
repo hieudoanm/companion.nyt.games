@@ -12,9 +12,9 @@ installing on another machine or loading a local build.
 ## From a release package
 
 Download the artifact for your browser from the
-[downloads](https://hieudoanm.github.io/@companion.nyt.games/workspace/downloads/)
+[downloads](https://hieudoanm.github.io/companion.nyt.games/downloads/)
 page or the
-[latest release](https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest).
+[latest release](https://github.com/hieudoanm/companion.nyt.games/releases/latest).
 Extension artifacts are named
 `extension-browser-nyt-games-v2.{zip,xpi}`, `extension-browser-nyt-games-v3.zip`, and `extension-browser-nyt-games-v3.crx`.
 
@@ -53,8 +53,8 @@ A permanent install requires a Mozilla-signed package.
 ## From a local build
 
 ```sh
-pnpm --filter @@companion.nyt.games/workspace/browser build   # → typescript/dist/v2 + dist/v3
+pnpm --filter @companion.nyt.games/browser build   # → typescript/dist/v2 + dist/v3
 ```
 
 Then load `typescript/dist/v3` (MV3) or `typescript/dist/v2` (MV2) unpacked via the steps above.
-`pnpm --filter @@companion.nyt.games/workspace/browser package` produces the release artifacts.
+`pnpm --filter @companion.nyt.games/browser package` produces the release artifacts.

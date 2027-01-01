@@ -36,7 +36,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Mobile apps, too',
-    body: 'The same site ships as a Tauri app for Android and iOS — run pnpm --filter @@companion.nyt.games/workspace/tauri tauri:android:dev or pnpm --filter @@companion.nyt.games/workspace/tauri tauri:ios:dev to build and install it on a device.',
+    body: 'The same site ships as a Tauri app for Android and iOS — run pnpm --filter @companion.nyt.games/tauri tauri:android:dev or pnpm --filter @companion.nyt.games/tauri tauri:ios:dev to build and install it on a device.',
     icon: PiDeviceMobile,
   },
   {

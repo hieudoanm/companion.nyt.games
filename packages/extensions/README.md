@@ -1,6 +1,6 @@
 # packages/extensions — NYT Games Companion browser extension
 
-`@@companion.nyt.games/workspace/browser` — a companion panel for the NYT daily games
+`@companion.nyt.games/browser` — a companion panel for the NYT daily games
 (Wordle, Connections, Strands). On each game page it mounts a floating
 launcher that opens a panel with the day's puzzle data, fetched from the same
 `www.nytimes.com/svc/<game>/v2/<date>.json` endpoints the games themselves
@@ -41,7 +41,7 @@ make safari                           # macOS Swift/Xcode wrapper package
 ```
 
 The same TypeScript package commands remain available from the repository root
-through `pnpm --filter @@companion.nyt.games/workspace/browser`.
+through `pnpm --filter @companion.nyt.games/browser`.
 
 ## Conventions
 

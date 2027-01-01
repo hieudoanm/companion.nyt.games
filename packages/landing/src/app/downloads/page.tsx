@@ -73,10 +73,10 @@ const DownloadsPage: FC = () => {
                 platform projects once, then run the dev or build targets:
               </p>
               <pre className='bg-neutral text-neutral-content overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
-                {`pnpm --filter @@companion.nyt.games/workspace/tauri tauri:android:init
-pnpm --filter @@companion.nyt.games/workspace/tauri tauri:android:dev
-pnpm --filter @@companion.nyt.games/workspace/tauri tauri:ios:init
-pnpm --filter @@companion.nyt.games/workspace/tauri tauri:ios:build`}
+                {`pnpm --filter @companion.nyt.games/tauri tauri:android:init
+pnpm --filter @companion.nyt.games/tauri tauri:android:dev
+pnpm --filter @companion.nyt.games/tauri tauri:ios:init
+pnpm --filter @companion.nyt.games/tauri tauri:ios:build`}
               </pre>
               <p className='text-base-content/50 mt-4 text-sm'>
                 Android needs the Android SDK/NDK; iOS builds require macOS with Xcode. See{' '}
@@ -102,7 +102,7 @@ pnpm --filter @@companion.nyt.games/workspace/tauri tauri:ios:build`}
               </p>
               <code className='bg-neutral text-neutral-content block overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
                 git clone {GITHUB} && cd nyt.games && pnpm install && pnpm --filter
-                @@companion.nyt.games/workspace/browser package
+                @companion.nyt.games/browser package
               </code>
               <p className='text-base-content/50 mt-4 text-sm'>
                 Releases:{' '}
@@ -111,7 +111,7 @@ pnpm --filter @@companion.nyt.games/workspace/tauri tauri:ios:build`}
                   target='_blank'
                   rel='noopener noreferrer'
                   className='link link-primary'>
-                  github.com/hieudoanm/@companion.nyt.games/workspace/releases ↗
+                  github.com/hieudoanm/companion.nyt.games/releases ↗
                 </a>
               </p>
             </div>

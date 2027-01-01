@@ -8,7 +8,7 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
   route compatible with static export: no middleware or request-dependent
   rendering; route handlers must be statically exportable.
 - The mobile app for Android/iOS lives in `packages/apps/cross/tauri`
-  (`@@companion.nyt.games/workspace/tauri`). It is a self-contained NYT Games companion
+  (`@companion.nyt.games/tauri`). It is a self-contained NYT Games companion
   and does not consume this package's `out/`.
 - Route modules belong in `src/app/`; reusable sections in `src/components/`;
   data transforms and site constants in `src/lib/`. Keep fetching and parsing
@@ -45,10 +45,10 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
 Run scoped checks from the repository root:
 
 ```bash
-pnpm --filter @@companion.nyt.games/workspace/landing typecheck
-pnpm --filter @@companion.nyt.games/workspace/landing lint
-pnpm --filter @@companion.nyt.games/workspace/landing test
-pnpm --filter @@companion.nyt.games/workspace/landing build
+pnpm --filter @companion.nyt.games/landing typecheck
+pnpm --filter @companion.nyt.games/landing lint
+pnpm --filter @companion.nyt.games/landing test
+pnpm --filter @companion.nyt.games/landing build
 ```
 
 Keep test coverage at or above 80% for new and changed code. Set

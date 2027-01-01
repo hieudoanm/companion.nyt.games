@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="https://github.com/hieudoanm/@companion.nyt.games/workspace/releases/latest/download"
+BASE_URL="https://github.com/hieudoanm/companion.nyt.games/releases/latest/download"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 

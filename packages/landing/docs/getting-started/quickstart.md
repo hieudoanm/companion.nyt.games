@@ -8,11 +8,11 @@ order: 1
 ## Install the extension
 
 Grab a package from the
-[downloads](https://hieudoanm.github.io/@companion.nyt.games/workspace/downloads/)
+[downloads](https://hieudoanm.github.io/companion.nyt.games/downloads/)
 page, or run the install script:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/@companion.nyt.games/workspace/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.nyt.games/master/scripts/install.sh | bash
 ```
 
 The script detects your browser and installs the right build — Chromium MV3
@@ -29,6 +29,6 @@ The script detects your browser and installs the right build — Chromium MV3
 
 ## Try the mobile app
 
-Build the Tauri app (`pnpm --filter @@companion.nyt.games/workspace/tauri tauri:dev`) — the
+Build the Tauri app (`pnpm --filter @companion.nyt.games/tauri tauri:dev`) — the
 Posts section serves live top/new/best/ask lists fetched in the app from
 the public NYT Games API. No account, no key.

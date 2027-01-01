@@ -1,4 +1,4 @@
-# @companion.nyt.games/workspace
+# companion.nyt.games
 
 A local companion for NYT Wordle, Strands, and Connections.
 
